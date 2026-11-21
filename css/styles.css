@@ -213,10 +213,42 @@ img {
 }
 
 .hero__reel {
+  padding: 0;
+  overflow: hidden;
   transform: perspective(1200px);
   transform-origin: center;
   transition: transform 0.2s ease-out;
   will-change: transform;
+}
+
+.hero__window-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px;
+  height: 36px;
+  border-bottom: 1px solid var(--color-line);
+  background: var(--color-tint);
+  pointer-events: none;
+  user-select: none;
+}
+
+.hero__window-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.hero__window-dot--close {
+  background: #ff5f57;
+}
+
+.hero__window-dot--minimize {
+  background: #febc2e;
+}
+
+.hero__window-dot--zoom {
+  background: #28c840;
 }
 
 .hero__reel-video {
@@ -224,7 +256,6 @@ img {
   width: 100%;
   height: auto;
   aspect-ratio: 16 / 9;
-  border-radius: 8px;
   background: var(--color-bg);
   object-fit: cover;
 }
