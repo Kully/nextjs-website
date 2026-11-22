@@ -1,6 +1,6 @@
 ---
-title: COVID-19 Interventions
-text-preview: Learn how we built an MVP app to simulate the impact of custom non-pharmaceutical interventions on the dynamics of COVID-19 for Google.
+title: The Interventions Dashboard
+text-preview: Learn how we rebuild an existing R-Shiny app from the group up using Dash Enterprise. The app sets the foundation for researchers to run custom non-pharmaceutical interventions on the dynamics of COVID-19.
 image-preview: public/images/portfolio/a-covid-app.png
 video-preview: public/images/portfolio/covid-app-cut.mp4
 page-url: mvp-for-google
@@ -9,13 +9,9 @@ company: Google
 industry: Public Health
 tags:
   - developer
-  - prototype
-  - data viz
   - mvp
-  - dash
-  - plotly
+  - dash enterprise
   - python
-  - ui/ux
 ---
 
 

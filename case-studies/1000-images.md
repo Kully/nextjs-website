@@ -1,6 +1,6 @@
 ---
 title: 1000 Images in a Dash
-text-preview: How we quickly developed a prototype where you can scrub through 1000 MRI images instantaneously.
+text-preview: Learn how quickly developed a prototype for a USCD grad to scrub through thousands of 3D printing images in an instant.
 image-preview: public/images/portfolio/ucsd.png
 video-preview: public/images/portfolio/ucsd-web.mp4
 page-url: 1000-images-ucsd
@@ -14,6 +14,7 @@ tags:
   - dash
   - plotly
   - python
+  - custom css
 ---
 
 

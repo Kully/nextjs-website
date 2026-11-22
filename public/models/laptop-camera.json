@@ -1,0 +1,15 @@
+{
+  "fov": 54.4,
+  "near": 0.1,
+  "far": 100,
+  "position": [0.2884, 0.2, -1],
+  "target": [-0.56567, -0.04271, -0.46652],
+  "blender": {
+    "type": "PERSP",
+    "lens_mm": 35,
+    "sensor_width_mm": 36,
+    "resolution": [1080, 1080],
+    "location_z_up": [0.2884, 0.9819, 0.0275],
+    "rotation_xyz_deg": [86, 0, 121]
+  }
+}

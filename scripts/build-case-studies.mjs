@@ -112,25 +112,31 @@ const loadCaseStudies = async () => {
 };
 
 /**
- * Renders one carousel slide for the home page.
+ * Formats the "Company, Industry (Year)" line shown on cards and detail pages.
  * @param {object} study Case study record.
- * @returns {string} Slide HTML.
+ * @returns {string} Escaped text.
+ */
+const formatMeta = (study) => {
+  const year = study.year ? ` (${escapeHtml(study.year)})` : '';
+  return `${escapeHtml(study.company)}, ${escapeHtml(study.industry)}${year}`;
+};
+
+/**
+ * Renders one card for the home page grid.
+ * @param {object} study Case study record.
+ * @returns {string} Card HTML.
  */
 const renderCard = (study) => {
-  const year = study.year ? ` (${escapeHtml(study.year)})` : '';
   const video = study.video
-    ? `\n              <video class="case-study__video" src="${escapeHtml(study.video)}" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" draggable="false"></video>`
-    : '';
-  const tags = study.tags.length
-    ? `\n              <ul class="case-study__tags">\n${study.tags.map((tag) => `                <li class="case-study__tag">${escapeHtml(tag)}</li>`).join('\n')}\n              </ul>`
+    ? `\n              <video class="case-study__video" src="${escapeHtml(study.video)}" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>`
     : '';
   return `          <article class="case-study">
             <div class="case-study__media">
-              <img class="case-study__image" src="${escapeHtml(study.image)}" alt="" width="1600" height="685" loading="lazy" draggable="false">${video}
+              <img class="case-study__image" src="${escapeHtml(study.image)}" alt="" width="1600" height="685" loading="lazy">${video}
             </div>
             <div class="case-study__body">
               <h3 class="case-study__title">${escapeHtml(study.title)}</h3>
-              <p class="case-study__meta">${escapeHtml(study.company)}, ${escapeHtml(study.industry)}${year}</p>${tags}
+              <p class="case-study__meta">${formatMeta(study)}</p>
               <p class="case-study__preview">${escapeHtml(study.preview)}</p>
               <a class="case-study__link" href="/case-studies/${study.slug}/">Read the full story <span aria-hidden="true">&rarr;</span><span class="visually-hidden">: ${escapeHtml(study.title)}</span></a>
             </div>
@@ -172,6 +178,15 @@ const extractShared = (indexHtml, pattern) => {
 };
 
 /**
+ * Renders the tag list for a detail page.
+ * @param {object} study Case study record.
+ * @returns {string} List HTML, or an empty string when there are no tags.
+ */
+const renderTags = (study) => (study.tags.length
+  ? `\n        <ul class="case-page__tags">\n${study.tags.map((tag) => `          <li class="case-page__tag">${escapeHtml(tag)}</li>`).join('\n')}\n        </ul>`
+  : '');
+
+/**
  * Renders a full detail page for a case study.
  * @param {object} study Case study record.
  * @param {{header: string, footer: string}} shared Shared page chrome.
@@ -200,8 +215,8 @@ const renderPage = (study, shared) => `<!doctype html>
     <article class="section case-page">
       <div class="container case-page__inner">
         <a class="case-page__back" href="/#case-studies">&larr; Back to case studies</a>
-        ${study.year ? `<p class="eyebrow">${escapeHtml(study.year)}</p>` : ''}
         <h1 class="case-page__title">${escapeHtml(study.title)}</h1>
+        <p class="case-page__meta">${formatMeta(study)}</p>${renderTags(study)}
         <img class="case-page__hero" src="${escapeHtml(study.image)}" alt="">
         <div class="case-page__body">
 ${marked.parse(study.body)}

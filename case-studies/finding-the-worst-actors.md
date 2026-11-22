@@ -1,6 +1,6 @@
 ---
-title: Finding the worst actors across a wind/solar fleet
-text-preview: Read how we helped site engineers be able to quickly and easily detect issue anomaly across their fleets of turbines, inverters, combiners, and weather stations. $100,000 per year in issues and prompted 35+ reported performance issues and tickets.
+title: Anomaly Detection Finding the worst actors across a solar fleet
+text-preview: Learn about how we helped site engineers more quickly identify anomalies in their turbines, inverters, combiners, and weather stations. The team have since reported 35+ performance issues, resulting in more than $100,000 USD of identified issues.
 image-preview: public/images/portfolio/case-ai2.png
 video-preview: public/images/portfolio/solar-app.mp4
 page-url: finding-the-worst-actors
@@ -8,17 +8,11 @@ year: 2026
 company: TrendLine
 industry: Renewable Energy
 tags:
-  - design
   - developer
-  - prototype
-  - solar energy
-  - data viz
-  - mvp
+  - wind/solar energy
+  - anomaly detection
   - figma
   - dash
-  - plotly
-  - python
-  - pandas
   - ui/ux
 ---
 
