@@ -5,6 +5,15 @@ image-preview: public/images/portfolio/ucsd.png
 video-preview: public/images/portfolio/ucsd-web.mp4
 page-url: 1000-images-ucsd
 year: 2021
+company: UCSD
+industry: 3D Printing
+tags:
+  - developer
+  - prototype
+  - data viz
+  - dash
+  - plotly
+  - python
 ---
 
 

@@ -5,6 +5,21 @@ image-preview: public/images/portfolio/case-diff_analysis.png
 video-preview: public/images/portfolio/gmet-app.mp4
 page-url: metabolomic-scenarios
 year: 2023
+company: General Metabolics
+industry: Techbio
+tags:
+  - design
+  - developer
+  - prototype
+  - mvp
+  - figma
+  - biotech
+  - dash
+  - plotly
+  - python
+  - pandas
+  - jupyter
+  - ui/ux
 ---
 Researchers needed a way to run analyses on their metabolomic data.
 

@@ -12,7 +12,7 @@ import { marked } from 'marked';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SOURCE_DIR = path.join(ROOT, 'case-studies');
 const INDEX_PATH = path.join(ROOT, 'index.html');
-const REQUIRED_KEYS = ['title', 'text-preview', 'image-preview', 'page-url'];
+const REQUIRED_KEYS = ['title', 'text-preview', 'image-preview', 'page-url', 'company', 'industry'];
 const SLUG_PATTERN = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const CARDS_START = '<!-- case-studies:start -->';
 const CARDS_END = '<!-- case-studies:end -->';
@@ -36,10 +36,11 @@ const escapeHtml = (value) => value
 const toRootPath = (value) => (/^(\/|https?:)/.test(value) ? value : `/${value}`);
 
 /**
- * Splits a markdown file into frontmatter fields and body.
+ * Splits a markdown file into frontmatter fields and body. A key with no
+ * value followed by indented "- item" lines becomes an array of strings.
  * @param {string} text File contents.
  * @param {string} fileName Name used in error messages.
- * @returns {{fields: Record<string, string>, body: string}} Parsed file.
+ * @returns {{fields: Record<string, string | string[]>, body: string}} Parsed file.
  * @throws {Error} If the frontmatter block is missing or malformed.
  */
 const parseFrontmatter = (text, fileName) => {
@@ -47,12 +48,19 @@ const parseFrontmatter = (text, fileName) => {
   if (!match) throw new Error(`${fileName}: missing frontmatter block delimited by ---`);
 
   const fields = {};
+  let listKey = null;
   match[1].split('\n').filter((line) => line.trim()).forEach((line) => {
+    const item = line.match(/^\s+-\s+(.*)$/);
+    if (item && listKey) {
+      fields[listKey].push(item[1].trim());
+      return;
+    }
     const separator = line.indexOf(':');
     if (separator < 1) throw new Error(`${fileName}: invalid frontmatter line "${line}"`);
     const key = line.slice(0, separator).trim();
     const value = line.slice(separator + 1).trim().replace(/^(["'])(.*)\1$/, '$2');
-    fields[key] = value;
+    listKey = value ? null : key;
+    fields[key] = value || [];
   });
   return { fields, body: match[2].trim() };
 };
@@ -94,6 +102,9 @@ const loadCaseStudies = async () => {
       image: toRootPath(fields['image-preview']),
       video: fields['video-preview'] ? toRootPath(fields['video-preview']) : '',
       year: fields.year ?? '',
+      company: fields.company,
+      industry: fields.industry,
+      tags: Array.isArray(fields.tags) ? fields.tags : [],
       body,
     });
   }
@@ -101,24 +112,29 @@ const loadCaseStudies = async () => {
 };
 
 /**
- * Renders one card for the home page grid.
+ * Renders one carousel slide for the home page.
  * @param {object} study Case study record.
- * @returns {string} Card HTML.
+ * @returns {string} Slide HTML.
  */
 const renderCard = (study) => {
-  const year = study.year ? `\n            <span class="case-study__year">${escapeHtml(study.year)}</span>` : '';
+  const year = study.year ? ` (${escapeHtml(study.year)})` : '';
   const video = study.video
-    ? `\n              <video class="case-study__video" src="${escapeHtml(study.video)}" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>`
+    ? `\n              <video class="case-study__video" src="${escapeHtml(study.video)}" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" draggable="false"></video>`
     : '';
-  return `          <a class="case-study" href="/case-studies/${study.slug}/">${year}
+  const tags = study.tags.length
+    ? `\n              <ul class="case-study__tags">\n${study.tags.map((tag) => `                <li class="case-study__tag">${escapeHtml(tag)}</li>`).join('\n')}\n              </ul>`
+    : '';
+  return `          <article class="case-study">
             <div class="case-study__media">
-              <img class="case-study__image" src="${escapeHtml(study.image)}" alt="" width="1600" height="685" loading="lazy">${video}
+              <img class="case-study__image" src="${escapeHtml(study.image)}" alt="" width="1600" height="685" loading="lazy" draggable="false">${video}
             </div>
             <div class="case-study__body">
               <h3 class="case-study__title">${escapeHtml(study.title)}</h3>
-              <p>${escapeHtml(study.preview)}</p>
+              <p class="case-study__meta">${escapeHtml(study.company)}, ${escapeHtml(study.industry)}${year}</p>${tags}
+              <p class="case-study__preview">${escapeHtml(study.preview)}</p>
+              <a class="case-study__link" href="/case-studies/${study.slug}/">Read the full story <span aria-hidden="true">&rarr;</span><span class="visually-hidden">: ${escapeHtml(study.title)}</span></a>
             </div>
-          </a>`;
+          </article>`;
 };
 
 /**

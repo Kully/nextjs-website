@@ -5,6 +5,17 @@ image-preview: public/images/portfolio/a-covid-app.png
 video-preview: public/images/portfolio/covid-app-cut.mp4
 page-url: mvp-for-google
 year: 2020
+company: Google
+industry: Public Health
+tags:
+  - developer
+  - prototype
+  - data viz
+  - mvp
+  - dash
+  - plotly
+  - python
+  - ui/ux
 ---
 
 

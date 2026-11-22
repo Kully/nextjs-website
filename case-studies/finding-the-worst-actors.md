@@ -5,6 +5,21 @@ image-preview: public/images/portfolio/case-ai2.png
 video-preview: public/images/portfolio/solar-app.mp4
 page-url: finding-the-worst-actors
 year: 2026
+company: TrendLine
+industry: Renewable Energy
+tags:
+  - design
+  - developer
+  - prototype
+  - solar energy
+  - data viz
+  - mvp
+  - figma
+  - dash
+  - plotly
+  - python
+  - pandas
+  - ui/ux
 ---
 
 ## The Context
