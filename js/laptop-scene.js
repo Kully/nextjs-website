@@ -17,6 +17,7 @@ const CAMERA_URL = '/public/models/laptop-camera.json';
 
 const ALUMINUM_MATERIALS = new Set(['Aluminum', 'LaptopSilver']);
 const ALUMINUM_COLOR = 0xd6d8db;
+const DEPTH_MARGIN = 1.1; // slack around the model so rotation never clips it
 
 const canvas = document.querySelector('.laptop__canvas');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -138,6 +139,14 @@ const start = async () => {
   const pivot = await loadLaptop();
   scene.add(pivot);
 
+  // Coplanar screen, bezel and lid faces z-fight when the depth range is wider than the model.
+  const bounds = new Box3().setFromObject(pivot);
+  const depthRadius = (bounds.getSize(new Vector3()).length() / 2) * DEPTH_MARGIN;
+  const depthCenter = camera.position.distanceTo(bounds.getCenter(new Vector3()));
+  camera.near = Math.max(depthCenter - depthRadius, 0.01);
+  camera.far = depthCenter + depthRadius;
+
+  // setSize clears the canvas and the observer fires after the frame's rAF, so redraw now to avoid a blank frame.
   const resize = () => {
     const { clientWidth: width, clientHeight: height } = canvas;
     if (!width || !height) return;
@@ -148,6 +157,7 @@ const start = async () => {
     camera.top = halfHeight;
     camera.bottom = -halfHeight;
     camera.updateProjectionMatrix();
+    renderer.render(scene, camera);
   };
 
   const render = () => {
