@@ -1,26 +1,51 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
 .DS_Store
 *.pem
-.env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# env files (can opt-in for committing if needed)
+.env*
+
+# vercel
 .vercel
 
-/node_modules
-/.next/
+# typescript
+*.tsbuildinfo
+next-env.d.ts
 
-# generated case study pages (source markdown stays tracked)
-/case-studies/*/
-
-# the todo list of tasks that keeps changing
-todo.md
-
-# a folder that contains uncompressed and original movies/images that are not ready for committing
-/public/images/portfolio/_ignore/
+# legacy site
+/legacy/case-studies/*/
 
 # local secrets
 *.env
 
-# 77 MB source of the Mux hero video, streamed from Mux instead
+# uncompressed source media, not for committing
+/public/images/portfolio/_ignore/
 /public/images/portfolio/zyphr hero movie v1.mp4
+
+todo.md
