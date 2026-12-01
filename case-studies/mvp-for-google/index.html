@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Interventions Dashboard | Zyphr</title>
+  <meta name="description" content="Learn how we rebuild an existing R-Shiny app from the group up using Dash Enterprise. The app sets the foundation for researchers to run custom non-pharmaceutical interventions on the dynamics of COVID-19.">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="/public/images/favicons/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/public/images/favicons/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/public/images/favicons/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/public/images/favicons/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/border-glow.css">
+  <link rel="stylesheet" href="/css/pill-nav.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <div class="site-header__nav">
+        <nav id="pill-nav" aria-label="Primary" data-logo-src="/public/images/logos/logo-icon-black.png" data-logo-href="/" data-logo-alt="Zyphr home">
+          <a href="/#about">About</a>
+          <a href="/#work">Services</a>
+          <a href="/#stories">Testimonials</a>
+          <a href="/#case-studies">Case Studies</a>
+          <a href="/#team">Team</a>
+        </nav>
+      </div>
+      <a class="button button--small button--pill" href="https://calendly.com/adam-zyphr/discovery" target="_blank" rel="noopener">Let's Coffee &amp; Call</a>
+    </div>
+  </header>
+
+  <main>
+    <article class="section case-page">
+      <div class="container case-page__inner">
+        <a class="case-page__back" href="/#case-studies">&larr; Back to case studies</a>
+        <h1 class="case-page__title">The Interventions Dashboard</h1>
+        <p class="case-page__meta">Google, Public Health (2020)</p>
+        <ul class="case-page__tags">
+          <li class="case-page__tag">developer</li>
+          <li class="case-page__tag">mvp</li>
+          <li class="case-page__tag">dash enterprise</li>
+          <li class="case-page__tag">python</li>
+        </ul>
+        <img class="case-page__hero" src="/public/images/portfolio/a-covid-app.png" alt="">
+        <div class="case-page__body">
+<h3>Context</h3>
+<p>The <a href="https://covid-dash-app-jysr.onrender.com/">Interventions Dashboard</a> we built is an MVP we put together for Google in 2020. Under tight time constraints (3-4 weeks), we managed to complete our objective: successfully reproduce an R-Shiny dashboard, strictly using the tools of Plotly and Dash!</p>
+<p>This Web App is coded in Python and is leveraging both the open-source <a href="https://dash.plotly.com/">Dash</a> library and the <a href="https://plotly.com/dash/design-kit/">Dash Design Kit</a>, Plotly’s Enterprise solution.</p>
+<h3>What we did</h3>
+<p>The original app, which is part of a broader project consisting of many dashboards and predictive models, focuses on <em>“[USA] state and county-level insight into the dynamics of COVID-19 regarding hospital capacity, PPE, and non-pharmaceutical interventions”</em> [1]. Due to our scope and rapid development time, we agreed to only use mock data and limit user selection to only 3 states: California, New York, and Washington.</p>
+<h2>The Result</h2>
+<p>And after many long days, a couple feedback sessions with the team, and one &quot;memorable&quot; all-nighter, it was complete!</p>
+<h3>References</h3>
+<p>[1] - Sourced from the description of the <a href="https://github.com/c19hcc/c19-modeling-tools/">c19-modeling-tools GitHub Repo</a></p>
+
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p class="site-footer__copy">&copy; Zyphr Solutions Inc. All Rights Reserved.</p>
+      <nav class="site-footer__links" aria-label="Contact and social">
+        <a class="site-footer__icon" href="https://www.linkedin.com/company/zyphr-solutions-inc/" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="/public/images/icons/social-linkedin.svg" alt="" width="24" height="24"></a>
+        <a class="site-footer__icon" href="https://github.com/zyphr-solutions/" target="_blank" rel="noopener" aria-label="GitHub"><img src="/public/images/icons/social-github.svg" alt="" width="24" height="24"></a>
+      </nav>
+    </div>
+    <div class="container">
+      <p class="site-footer__disclaimer">Disclaimer: All the copy on this website was written by a human and not by an LLM.</p>
+    </div>
+  </footer>
+
+  <script src="/js/pill-glide.js"></script>
+  <script src="/js/pill-nav.js"></script>
+  <script src="/js/border-glow.js"></script>
+</body>
+</html>

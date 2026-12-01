@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1000 Images in a Dash | Zyphr</title>
+  <meta name="description" content="Learn how quickly developed a prototype for a USCD grad to scrub through thousands of 3D printing images in an instant.">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="/public/images/favicons/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/public/images/favicons/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/public/images/favicons/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/public/images/favicons/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/border-glow.css">
+  <link rel="stylesheet" href="/css/pill-nav.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <div class="site-header__nav">
+        <nav id="pill-nav" aria-label="Primary" data-logo-src="/public/images/logos/logo-icon-black.png" data-logo-href="/" data-logo-alt="Zyphr home">
+          <a href="/#about">About</a>
+          <a href="/#work">Services</a>
+          <a href="/#stories">Testimonials</a>
+          <a href="/#case-studies">Case Studies</a>
+          <a href="/#team">Team</a>
+        </nav>
+      </div>
+      <a class="button button--small button--pill" href="https://calendly.com/adam-zyphr/discovery" target="_blank" rel="noopener">Let's Coffee &amp; Call</a>
+    </div>
+  </header>
+
+  <main>
+    <article class="section case-page">
+      <div class="container case-page__inner">
+        <a class="case-page__back" href="/#case-studies">&larr; Back to case studies</a>
+        <h1 class="case-page__title">1000 Images in a Dash</h1>
+        <p class="case-page__meta">UCSD, 3D Printing (2021)</p>
+        <ul class="case-page__tags">
+          <li class="case-page__tag">developer</li>
+          <li class="case-page__tag">prototype</li>
+          <li class="case-page__tag">data viz</li>
+          <li class="case-page__tag">dash</li>
+          <li class="case-page__tag">plotly</li>
+          <li class="case-page__tag">python</li>
+          <li class="case-page__tag">custom css</li>
+        </ul>
+        <img class="case-page__hero" src="/public/images/portfolio/ucsd.png" alt="">
+        <div class="case-page__body">
+<h2>Introduction</h2>
+<p>With attention spans diminishing and the capabilities of tech going up, it’s no wonder that folks in the world of software expect smoother scrolling, faster loading times, and higher resolution images.</p>
+<h3>Speed for Industrial Printing</h3>
+<p>Dr. Niall O’Dowd, who is in the business of industrial 3D printing, is no stranger to the demands of speedy software.</p>
+<blockquote>
+<p>In industrial 3d printing, a huge challenge is the real-time delivery of in-process data, which may hold the power to substantially reduce the overall cost of 3d printing. However, the sheer amounts of data being delivered by most real time monitoring systems creates a considerable challenge: information distillation.</p>
+</blockquote>
+<ul>
+<li>Niall O’Dowd (CEO of Additive Monitoring Systems)</li>
+</ul>
+<p>Niall and his team, preparing to build a minimal-viable product (MVP), were faced with a few challenges and desires: to load and sift through hundreds of content-rich images, so as to visually identify any of the “problematic” images.</p>
+<p>In the summer of 2021, Niall reached out to Zyphr, provided a requirements list and a user interface vision for the MVP. A few short months later, Zyphr had designed, developed, and implemented the solutions necessary to deem the MVP complete.</p>
+<p>The fast scrolling capabilities was turned into a reality.</p>
+<h3>Architecting a Solution</h3>
+<p>While the MVP was built on a strong foundation — Dash, a Python-only web framework popular among data scientists — it was Zyphr’s very own custom Javascript code that granted extreme speed in the image-sifting that Niall wanted.</p>
+<p>The trick behind the fast scroll was brought to life with the power of pre-computation. Since Niall’s desired UX was to be able to sift through several hundreds of images with little to no lag time, this meant that any loading needed to occur upon the initial load time.</p>
+<h3>The Technical Explanation</h3>
+<p>All JPEG images were preloaded upon each initialization of the app, and then by hooking up an HTML slider <code>&lt;input type=&quot;range&quot;/&gt;</code> to the output of a container (i.e. an HTML <div>) in the main layout of the app, then toggling the background-image of the container to point to the corresponding JPEG image, Niall could move this slider and instantly update the background image of the container to the corresponding image based on the slider’s handle position.</p>
+<blockquote>
+<p>The Zyphr team used Plotly to creatively manage large amounts of data, via an application which rapidly shares important features to 3d printing technicians. The information storage and visualization that they have created allows our system to provide actionable data in real time, a crucial pillar of our value-add.</p>
+</blockquote>
+<ul>
+<li>Niall O’Dowd (CEO of Additive Monitoring Systems)</li>
+</ul>
+<h4>Other Links</h4>
+<ul>
+<li>The Medium article we originally wrote: <a href="https://medium.com/zyphr-solutions/ggg-8022a62f3d54">https://medium.com/zyphr-solutions/ggg-8022a62f3d54</a></li>
+<li>A YouTube video showcasing the webapp in action: <a href="https://www.youtube.com/watch?v=yR8mVbVg37Q&amp;t=2s">https://www.youtube.com/watch?v=yR8mVbVg37Q&amp;t=2s</a></li>
+</ul>
+
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p class="site-footer__copy">&copy; Zyphr Solutions Inc. All Rights Reserved.</p>
+      <nav class="site-footer__links" aria-label="Contact and social">
+        <a class="site-footer__icon" href="https://www.linkedin.com/company/zyphr-solutions-inc/" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="/public/images/icons/social-linkedin.svg" alt="" width="24" height="24"></a>
+        <a class="site-footer__icon" href="https://github.com/zyphr-solutions/" target="_blank" rel="noopener" aria-label="GitHub"><img src="/public/images/icons/social-github.svg" alt="" width="24" height="24"></a>
+      </nav>
+    </div>
+    <div class="container">
+      <p class="site-footer__disclaimer">Disclaimer: All the copy on this website was written by a human and not by an LLM.</p>
+    </div>
+  </footer>
+
+  <script src="/js/pill-glide.js"></script>
+  <script src="/js/pill-nav.js"></script>
+  <script src="/js/border-glow.js"></script>
+</body>
+</html>

@@ -1,15 +1,21 @@
-# Zyphr website
+# Next.js template
 
-Static site: plain HTML, CSS and JavaScript with no build step.
+This is a Next.js template with shadcn/ui.
 
-- `index.html` is the single page.
-- `css/` and `js/` hold the styles and scripts.
-- `public/images/` holds logos, icons, client logos and project screenshots.
+## Adding components
 
-Preview locally from the repo root:
+To add components to your app, run the following command:
 
 ```bash
-python3 -m http.server 8000
+npx shadcn@latest add button
 ```
 
-Then open http://localhost:8000.
+This will place the ui components in the `components` directory.
+
+## Using components
+
+To use the components in your app, import them as follows:
+
+```tsx
+import { Button } from "@/components/ui/button";
+```
