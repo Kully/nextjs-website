@@ -3,6 +3,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 
+import { SiteFooter } from "@/components/site/site-footer"
 import { SiteHeader } from "@/components/site/site-header"
 import { caseStudies } from "@/lib/case-studies"
 import { getCaseStudyHtml } from "@/lib/case-study-content"
@@ -70,6 +71,7 @@ export default async function CaseStudyPage(
           />
         </article>
       </main>
+      <SiteFooter />
     </>
   )
 }
