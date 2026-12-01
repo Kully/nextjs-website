@@ -1,6 +1,7 @@
 "use client"
 
 import Image from "next/image"
+import Link from "next/link"
 import { useEffect, useState } from "react"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { Cancel01Icon, Menu01Icon } from "@hugeicons/core-free-icons"
@@ -11,11 +12,11 @@ import { cn } from "@/lib/utils"
 const CALENDLY_URL = "https://calendly.com/adam-zyphr/discovery"
 
 const NAV_LINKS = [
-  { href: "#about", label: "About" },
-  { href: "#work", label: "Services" },
-  { href: "#stories", label: "Testimonials" },
-  { href: "#case-studies", label: "Case Studies" },
-  { href: "#team", label: "Team" },
+  { href: "/#about", label: "About" },
+  { href: "/#work", label: "Services" },
+  { href: "/#stories", label: "Testimonials" },
+  { href: "/#case-studies", label: "Case Studies" },
+  { href: "/#team", label: "Team" },
 ]
 
 const ACTIVE_LINE = 0.4
@@ -44,7 +45,7 @@ function useActiveSection(ids: string[]) {
   return active
 }
 
-const SECTION_IDS = NAV_LINKS.map(({ href }) => href.slice(1))
+const SECTION_IDS = NAV_LINKS.map(({ href }) => href.slice(2))
 
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -54,8 +55,8 @@ export function SiteHeader() {
     <header className="sticky top-0 z-50 border-b border-border bg-background">
       <div className="mx-auto flex min-h-16 max-w-[1360px] items-center justify-between gap-4 px-4">
         <div className="relative flex items-center gap-2">
-          <a
-            href="#top"
+          <Link
+            href="/#top"
             aria-label="Zyphr home"
             className="flex size-11 shrink-0 items-center justify-center rounded-full bg-white/10 ring-1 ring-white/15 backdrop-blur-xl transition-transform hover:scale-105"
           >
@@ -67,7 +68,7 @@ export function SiteHeader() {
               className="h-5 w-auto invert"
               priority
             />
-          </a>
+          </Link>
           <nav
             aria-label="Primary"
             className="hidden items-center gap-1 rounded-full bg-white/10 p-1 ring-1 ring-white/15 backdrop-blur-xl md:flex"
@@ -77,7 +78,7 @@ export function SiteHeader() {
                 key={href}
                 href={href}
                 label={label}
-                isActive={active === href.slice(1)}
+                isActive={active === href.slice(2)}
               />
             ))}
           </nav>
@@ -105,7 +106,7 @@ export function SiteHeader() {
                   key={href}
                   href={href}
                   label={label}
-                  isActive={active === href.slice(1)}
+                  isActive={active === href.slice(2)}
                   onNavigate={() => setMenuOpen(false)}
                 />
               ))}
@@ -137,7 +138,7 @@ type NavLinkProps = {
 
 function NavLink({ href, label, isActive, onNavigate }: NavLinkProps) {
   return (
-    <a
+    <Link
       href={href}
       onClick={onNavigate}
       aria-current={isActive ? "true" : undefined}
@@ -147,6 +148,6 @@ function NavLink({ href, label, isActive, onNavigate }: NavLinkProps) {
       )}
     >
       {label}
-    </a>
+    </Link>
   )
 }

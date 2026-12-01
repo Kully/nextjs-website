@@ -1,6 +1,7 @@
 "use client"
 
 import Image from "next/image"
+import Link from "next/link"
 import { useEffect, useRef, useState } from "react"
 
 import {
@@ -36,7 +37,10 @@ function useHoverVideo() {
 
   const start = () => {
     const video = videoRef.current
-    if (!video || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (
+      !video ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
       return
     }
     activeRef.current = true
@@ -55,51 +59,65 @@ function useHoverVideo() {
     video.currentTime = 0
   }
 
-  return { videoRef, playing, handlers: { onMouseEnter: start, onMouseLeave: stop, onFocus: start, onBlur: stop } }
+  return {
+    videoRef,
+    playing,
+    handlers: {
+      onMouseEnter: start,
+      onMouseLeave: stop,
+      onFocus: start,
+      onBlur: stop,
+    },
+  }
 }
 
 function CaseStudyCard({ study }: { study: CaseStudy }) {
   const { videoRef, playing, handlers } = useHoverVideo()
 
   return (
-    <Card
-      tabIndex={0}
-      className="h-full pt-0 transition-shadow focus-visible:ring-2 focus-visible:ring-brand hover:ring-brand"
+    <Link
+      href={`/case-studies/${study.slug}`}
+      className="group block h-full rounded-xl focus-visible:outline-none"
       {...handlers}
     >
-      <div className="relative aspect-[7/3] overflow-hidden [mask-image:linear-gradient(to_bottom,#000_35%,transparent)]">
-        <Image
-          src={study.image}
-          alt=""
-          fill
-          sizes="(min-width: 1360px) 660px, (min-width: 768px) 50vw, 100vw"
-          className="object-cover object-top"
-        />
-        <video
-          ref={videoRef}
-          src={study.video}
-          muted
-          loop
-          playsInline
-          preload="none"
-          aria-hidden
-          tabIndex={-1}
-          className={cn(
-            "absolute inset-0 size-full object-cover object-top opacity-0 transition-opacity duration-200",
-            playing && "opacity-100"
-          )}
-        />
-      </div>
-      <CardHeader className="-mt-8 gap-2">
-        <CardTitle className="font-serif text-xl">{study.title}</CardTitle>
-        <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
-          {study.company}, {study.industry} ({study.year})
-        </p>
-        <CardDescription className="pt-1 leading-relaxed">
-          {study.preview}
-        </CardDescription>
-      </CardHeader>
-    </Card>
+      <Card className="h-full pt-0 transition-shadow group-hover:ring-brand group-focus-visible:ring-2 group-focus-visible:ring-brand">
+        <div className="relative aspect-[7/3] overflow-hidden [mask-image:linear-gradient(to_bottom,#000_35%,transparent)]">
+          <Image
+            src={study.image}
+            alt=""
+            fill
+            sizes="(min-width: 1360px) 660px, (min-width: 768px) 50vw, 100vw"
+            className="object-cover object-top"
+          />
+          <video
+            ref={videoRef}
+            src={study.video}
+            muted
+            loop
+            playsInline
+            preload="none"
+            aria-hidden
+            tabIndex={-1}
+            className={cn(
+              "absolute inset-0 size-full object-cover object-top opacity-0 transition-opacity duration-200",
+              playing && "opacity-100"
+            )}
+          />
+        </div>
+        <CardHeader className="-mt-8 gap-2">
+          <CardTitle className="font-serif text-xl">{study.title}</CardTitle>
+          <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
+            {study.company}, {study.industry} ({study.year})
+          </p>
+          <CardDescription className="pt-1 leading-relaxed">
+            {study.preview}
+          </CardDescription>
+          <span className="pt-2 text-sm font-medium text-foreground group-hover:text-brand">
+            Read the full story <span aria-hidden>&rarr;</span>
+          </span>
+        </CardHeader>
+      </Card>
+    </Link>
   )
 }
 

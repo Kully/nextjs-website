@@ -139,3 +139,32 @@
     }
   }
 }
+@layer components {
+  .case-study-body {
+    @apply space-y-5 leading-relaxed text-muted-foreground;
+  }
+  .case-study-body h2 {
+    @apply pt-6 font-serif text-2xl font-bold tracking-tight text-foreground;
+  }
+  .case-study-body h3 {
+    @apply pt-4 font-serif text-xl font-semibold text-foreground;
+  }
+  .case-study-body a {
+    @apply text-foreground underline underline-offset-4 hover:text-brand;
+  }
+  .case-study-body ul {
+    @apply list-disc space-y-2 pl-6;
+  }
+  .case-study-body ol {
+    @apply list-decimal space-y-2 pl-6;
+  }
+  .case-study-body strong {
+    @apply text-foreground;
+  }
+  .case-study-body blockquote {
+    @apply border-l-2 border-brand pl-4 italic;
+  }
+  .case-study-body img {
+    @apply rounded-xl;
+  }
+}
