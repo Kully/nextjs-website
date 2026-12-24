@@ -5,8 +5,8 @@ import { useEffect, useRef } from "react"
 
 import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
+import { BOOKING_URL } from "@/lib/links"
 
-const CALENDLY_URL = "https://calendly.com/adam-zyphr/discovery"
 const MUX_PLAYBACK_ID = "Y302004wExs00V3FT7RXVJmKoni9BEFTWKJXcxylKK00Hls"
 const POSTER_URL = `https://image.mux.com/${MUX_PLAYBACK_ID}/thumbnail.png?time=30`
 const MAX_TILT_DEG = 8
@@ -81,7 +81,7 @@ export function Hero() {
           </p>
           <div className="flex flex-wrap gap-3">
             <a
-              href={CALENDLY_URL}
+              href={BOOKING_URL}
               target="_blank"
               rel="noopener"
               className={cn(

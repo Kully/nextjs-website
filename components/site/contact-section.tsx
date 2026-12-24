@@ -4,11 +4,11 @@ import { useState, type FormEvent } from "react"
 
 import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
+import { BOOKING_URL } from "@/lib/links"
 
 const ENDPOINT = "https://api.web3forms.com/submit"
 // Public by design: Web3Forms ties this key to the recipient address only.
 const ACCESS_KEY = "d6fb5d66-b121-4395-889a-f0ddfe8207dc"
-const CALENDLY_URL = "https://calendly.com/adam-zyphr/discovery"
 const INDUSTRIES = [
   "Healthcare",
   "NGO",
@@ -115,7 +115,7 @@ export function ContactSection() {
           touch with Adam by either booking a{" "}
           <a
             className={LINK_CLASS}
-            href={CALENDLY_URL}
+            href={BOOKING_URL}
             target="_blank"
             rel="noopener"
           >
