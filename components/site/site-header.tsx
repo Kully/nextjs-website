@@ -8,8 +8,7 @@ import { Cancel01Icon, Menu01Icon } from "@hugeicons/core-free-icons"
 
 import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
-
-const CALENDLY_URL = "https://calendly.com/adam-zyphr/discovery"
+import { BOOKING_URL } from "@/lib/links"
 
 const NAV_LINKS = [
   { href: "/#about", label: "About" },
@@ -114,7 +113,7 @@ export function SiteHeader() {
           )}
         </div>
         <a
-          href={CALENDLY_URL}
+          href={BOOKING_URL}
           target="_blank"
           rel="noopener"
           className={cn(
